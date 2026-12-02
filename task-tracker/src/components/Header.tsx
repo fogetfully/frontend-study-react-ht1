@@ -1,23 +1,50 @@
-import type { Theme } from "../App";
+import type { Dispatch, SetStateAction } from "react";
+import { Link } from "react-router";
+import type { Theme } from "../context/ThemeContext";
 
 type HeaderProps = {
     theme: Theme;
-    ToggleTheme: () => void;
+     setTheme: Dispatch<SetStateAction<"light" | "dark">>;
+
 }
 
-export default function Header({ theme, ToggleTheme }: HeaderProps) {
+export default function Header({ theme, setTheme }: HeaderProps) {
+      const toggleTheme = () => {
+    setTheme(theme === "light" ? "dark" : "light");
+  };
+
     return (
-        <header className="header">
-            <h2>Task Tracker</h2>
-            <button onClick={ToggleTheme}>Текущая тема: {theme}</button>
-            {/* <label>
-                <input
-                    type="checkbox"
-                    role="switch"
-                    onChange={ToggleTheme }
-                />
-                Темная тема
-            </label> */}
-        </header>
+    <header className={`header theme-${theme}`}>
+      <h2>Task tracker</h2>
+      <ul style={{
+        display: 'flex',
+        gap: '15px',
+        textDecoration: 'none'
+      }}>
+        <Link to={"/"}>
+          <li>Home</li>
+        </Link>
+        <Link to={"/products"}>
+          <li>Products</li>
+        </Link>
+        <Link to={"/todos"}>
+          <li>Todos</li>
+        </Link>
+        <Link to={"/pay"}>
+          <li>Payment</li>
+        </Link>
+      </ul>
+      <label>
+        <input
+          type="checkbox"
+          role="switch"
+          // Можно передать состояние темы
+          checked={theme === "dark"}
+          // Обработчик события изменения
+          onChange={toggleTheme}
+        />
+        Темная тема
+      </label>
+    </header>
     )
 }
