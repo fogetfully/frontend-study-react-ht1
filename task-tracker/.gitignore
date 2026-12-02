@@ -22,7 +22,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Устанавливаются из package.json и package-lock.json
-node_modules/
-Thumbs.db
